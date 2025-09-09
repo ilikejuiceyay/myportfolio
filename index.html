@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Segoe+UI&display=swap');
+
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #a7d8f7, #ffffff);
+      color: #034078;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating background circles */
+    .bg-circle {
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0.15;
+      filter: blur(60px);
+      animation: floatAround 20s ease-in-out infinite;
+      z-index: -1;
+    }
+    .circle1 {
+      width: 250px; height: 250px;
+      background: #71c0ff;
+      top: 10vh; left: -100px;
+      animation-delay: 0s;
+    }
+    .circle2 {
+      width: 300px; height: 300px;
+      background: #c1e8ff;
+      top: 60vh; right: -130px;
+      animation-delay: 8s;
+    }
+    .circle3 {
+      width: 150px; height: 150px;
+      background: #b3d1ff;
+      bottom: 20vh; left: 10vw;
+      animation-delay: 15s;
+    }
+
+    @keyframes floatAround {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(15px, -20px); }
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 4rem;
+      color: #0288d1;
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.3rem;
+      color: #0366a6;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      color: #0288d1;
+      font-size: 1.2rem;
+      padding-bottom: 4px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 3px;
+      background: #00b0ff;
+      left: 0;
+      bottom: 0;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    nav a:hover, nav a:focus {
+      color: #00b0ff;
+      outline: none;
+    }
+    nav a:hover::after, nav a:focus::after {
+      width: 100%;
+    }
+
+    /* Sections */
+    section {
+      max-width: 720px;
+      background: rgba(255 255 255 / 0.85);
+      border-radius: 24px;
+      padding: 2.5rem 3rem;
+      margin: 0 auto 3.5rem;
+      box-shadow: 0 8px 30px rgb(0 136 204 / 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+    section:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgb(0 136 204 / 0.3);
+    }
+    section h2 {
+      color: #0177c1;
+      font-size: 2.6rem;
+      margin-bottom: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 5px;
+      background: #00b0ff;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00b0ff;
+    }
+
+    /* Portfolio Cards */
+    .card {
+      background: #d9f0ff;
+      margin-bottom: 1.8rem;
+      padding: 1.3rem 1.8rem;
+      border-radius: 14px;
+      border-left: 8px solid #0099e6;
+      box-shadow: 0 5px 15px rgba(0, 138, 230, 0.2);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .card:hover {
+      background-color: #b3e5ff;
+      box-shadow: 0 10px 25px rgba(0, 138, 230, 0.35);
+    }
+    .card strong {
+      font-size: 1.2rem;
+      color: #003f6b;
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+    .card small {
+      font-style: italic;
+      color: #0164a4;
+      display: block;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+    .card p {
+      line-height: 1.5;
+      color: #03497a;
+    }
+
+    /* About Me */
+    #about p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #03497a;
+      letter-spacing: 0.2px;
+    }
+
+    /* Contact */
+    #contact p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #03497a;
+      margin-bottom: 0.8rem;
+    }
+    .contact-email {
+      font-weight: 700;
+      color: #007acc;
+      font-size: 1.2rem;
+      user-select: all;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .contact-email:hover {
+      color: #005f99;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 0.95rem;
+      color: #7a9bbd;
+      font-style: italic;
+      letter-spacing: 0.6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 650px) {
+      header h1 {
+        font-size: 3rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+      section {
+        padding: 2rem 1.8rem;
+        margin-bottom: 2.8rem;
+      }
+      section h2::after {
+        width: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-circle circle1" aria-hidden="true"></div>
+  <div class="bg-circle circle2" aria-hidden="true"></div>
+  <div class="bg-circle circle3" aria-hidden="true"></div>
+
+  <header>
+    <h1>welcome to my portfolio</h1>
+    <div class="profile-pic-container">
+  <img src="idk.jpeg" alt="Profile picture of Leyli Rozyyeva" class="profile-pic">
+</div>
+
+  
+  </header>
+
+  <nav role="navigation" aria-label="Primary navigation">
+    <a href="#portfolio" tabindex="0">My Portfolio</a>
+    <a href="#about" tabindex="0">About Me</a>
+    <a href="#contact" tabindex="0">Contact Me</a>
+  </nav>
+
+  <main>
+
+    <section id="portfolio" tabindex="0" aria-label="Portfolio section">
+      <h2>My Portfolio</h2>
+
+      <div class="card">
+        <strong>chindamanee school</strong>
+        <small>2018-2019</small>
+        <p>i learned y4 in here andcompleted it, since i was new to english i couldnt really understand anything or achieve anything</p>
+      </div>
+      <div class="card">
+        <strong>wichai wittaya school</strong>
+        <small>2019-2021</small>
+        <p> went to Wichai Wittaya School from Year 5 to Year 7. I did receive a few certificates; though most, weren't significant. I did get two silver medals and a bronze medal from the International Mathematics Challenge (IMC), which were the highlights.</p>
+      </div>
+
+ <div class="card">
+        <strong>siriwat wittaya school</strong>
+        <small>2021-2022</small>
+        <p>I finished Year 8 at Siriwat Wittaya School, and I completed quite a few certificate areas—most of them did not mean much—but I did receive an Honorable Mention in the International Mathematics Challenge (IMC)again which I considered most significant to me at that time.</p>
+      </div>
+
+
+<div class="card">
+        <strong>chindamanee school</strong>
+        <small>2022-2025</small>
+        <p>I have been a student at Chindamanee School since Year 9 and I am still studying here. While I have been at the school, I received another Honorable Mention for the International Mathematics Challenge (IMC), received a certificate for debating, been on a trip to visit UNESCO, and also had several other accomplishments and awards in various fields.</p>
+      </div>
+
+
+      <div class="card">
+        <strong>2nd Place in imc</strong>
+        <small></small>
+        <p>twice.</p>
+      </div>
+      <div class="card">
+        <strong>3rd place in imc</strong>
+        <small></small>
+        <p>once</p>
+      </div>
+    </section>
+
+    <section id="about" tabindex="0" aria-label="About me section">
+      <h2>About Me</h2>
+      <p>
+        Hi, my name is Leyli Rozyyeva. I am 15 years old and I love learning and studying in school. I started my education in my country, but I cannot remember the name of the first school I went to. I went to Chindamanee School in Year 4. The following year I went to Wichai Wittaya School, from Year 5 to Year 7, and I did the International Mathematics Challenge (IMC), and received two silver and one bronze medals. After that, I studied at Siriwat Wittaya School in Year 8, and I had an Honorable Mention in the IMC. I have studied in Chindamanee School since Year 9 until now. In all the schools I have studied in, I have all kinds of certificates or awards in various fields, but the achievements mentioned above are some of the most important.
+      </p>
+    </section>
+
+    <section id="languages" tabindex="0" aria-label="Languages section">
+  <h2>Languages</h2>
+  <ul>
+    <li>Turkmen – Native</li>
+    <li>English – Fluent</li>
+    <li>Thai – Basic (if applicable)</li>
+  </ul>
+</section>
+
+<section id="skills" tabindex="0" aria-label="Skills section">
+  <h2>My Skills</h2>
+  <ul>
+    <li>good at several sports</li>
+    <li>memorizing</li>
+    <li>deep focus if something interests me</li>
+    <li>observing before acting</li>
+    <li>adaptable</li>
+  </ul>
+</section>
+
+<section id="interests" tabindex="0" aria-label="Interests section">
+  <h2>My Interests</h2>
+  <p>I really love playing sports they’re so fun and they keep me active. I’m into reading books, but only if they’ve got a good plot twist or something interesting going on. I also enjoy watching movies and studying, but only the stuff that actually grabs my attention.</p>
+</section>
+
+<section id="goals" tabindex="0" aria-label="Goals section">
+  <h2>My Future Goals</h2>
+  <p>study harder get better grades, get a 100 percent scholorship for my university and become a docor.</p>
+</section>
+
+
+    <section id="contact" tabindex="0" aria-label="Contact me section">
+  <h2>Contact Me</h2>
+  <p>here are my contacts</p>
+  
+  <p><strong>Email:</strong> 
+    <span class="contact-email" role="button" tabindex="0" onclick="copyEmail()" onkeypress="if(event.key==='Enter'){copyEmail()}">
+      leyli.r@chindamanee.ac.th
+    </span>
+    <br /><small style="color:#025e9c;">(Click email to copy)</small>
+  </p>
+  
+  <p><strong>Address:</strong> <br />
+    thailand bangkok, gusto suksawat 26
+  </p>
+  
+  <p><strong>Instagram:</strong> 
+    <a href="https://instagram.com/leyl.ixx" target="_blank" rel="noopener" class="ig-link">leyl.ixx</a>
+  </p>
+</section>
+
+<style>
+  /* Add this inside your existing style block */
+  .ig-link {
+    color: #0077cc;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .ig-link:hover, .ig-link:focus {
+    color: #8DB0FC;
+    outline: none;
+  }
+</style>
+
+<script>
+  // Keep the copyEmail function in your existing script
+  function copyEmail() {'leyli.r@chindamanee.ac.th';
+    navigator.clipboard.writeText(email).then(() => {
+      alert('Email copied to clipboard');
+    }).catch(() => {
+  
+    });
+  }
+</script>
+</body>
+</html>
